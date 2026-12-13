@@ -1,0 +1,10 @@
+# Python 3 (the project was run on Kaggle CPU notebooks).
+# Exact versions are listed in VERSIONS.txt once recorded from Kaggle.
+numpy
+pandas
+scipy
+scikit-learn
+gensim
+nltk
+matplotlib
+openpyxl
