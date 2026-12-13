@@ -53,4 +53,5 @@ Training takes hours in total on Kaggle CPUs; each notebook states its own runni
 
 ## Acknowledgements
 
-Course instructor: Prof. Dou. Data: Cornell University, *arXiv Dataset*, Kaggle.
+Course instructor: Prof. Dou. Dejing
+Data: Cornell University, *arXiv Dataset*, Kaggle.
