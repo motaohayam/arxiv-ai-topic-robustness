@@ -1,0 +1,22 @@
+# data and large generated files (never commit these)
+*.csv.gz
+*.csv
+!tables/*.csv
+*.npy
+*.npz
+*.mm
+*.index
+*.phr
+*.dict
+*.model
+*.pkl
+*.gz
+all_tokens*
+d1_tokens*
+
+# notebooks housekeeping
+.ipynb_checkpoints/
+__pycache__/
+
+# rating key (do not publish before the rating is reported)
+rating_key_DO_NOT_OPEN.csv
