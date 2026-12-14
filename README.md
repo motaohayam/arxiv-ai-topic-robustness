@@ -31,12 +31,48 @@ This project mines the titles and abstracts of **695,063 AI-related arXiv papers
 
 ```
 notebooks/    Kaggle notebooks, numbered in the order they were run
-src/          reusable Python modules (preprocessing)
+src/          reusable Python modules (text preprocessing)
 figures/      figures used in the presentation and report (PDF and PNG)
 tables/       small result tables (CSV)
 DATA.md       where the data comes from and how to rebuild it
 requirements.txt
 ```
+
+## Notebooks
+
+Run on Kaggle (CPU). The training notebooks take hours; each states its own running time.
+
+| Notebook | What it does |
+|---|---|
+| `01-load-and-check` | Reads the raw arXiv snapshot, keeps the AI papers (nine categories), checks the result |
+| `02-bias-check` | Audit of the subset and sample for sampling bias |
+| `03-sampling-designs` | Defines the training designs D1 (year-balanced), D2 (AI-primary only), D3 (random) |
+| `04-preprocessing` | Preprocessing pilot |
+| `05-preprocess-d1` | Final text preprocessing on D1 (writes `arxiv_preprocess.py`) |
+| `06-dictionary-lda-timing` | Dictionaries (vocabularies M1, M2), corpora, LDA timing |
+| `07-lda-first-run` | First LDA run (pilot) |
+| `08-convergence` | Convergence check (pilot) |
+| `09-chunksize-test` | Mini-batch size test (pilot) |
+| `10-determinism-test` | Reproducibility test of LDA training (pilot) |
+| `11-parallel-seeds` | Training several seeds in parallel single-process runs |
+| `12-seed-similarity` | Topic similarity between seeds (pilot) |
+| `13-passes-and-data` | Effect of passes and data size (pilot) |
+| `14-k-sweep-train` | Trains LDA for K = 20, 35, 50, 75, 100, 150 |
+| `15-k-sweep-analysis` | Coherence and stability across K |
+| `16-full-data-check` | Training check on the full training set |
+| `17-updates-test` | Effect of the number of model updates on quality |
+| `18-full-data-seeds` | Full-data runs with several seeds |
+| `19-preprocess-all` | Applies the frozen preprocessing to all papers in the window |
+| `20-build-corpora` | Builds the training, held-out and coherence corpora for all designs |
+| `21-order-test` | Chronological versus shuffled document order |
+| `22-grid-d1`, `23-grid-d2`, `24-grid-d3`, `25-grid-d1-m2` | Final training grid: 4 designs x 4 seeds, K = 50 |
+| `26-grid-analysis` | Stability and coherence across seeds, designs and vocabularies |
+| `27-nmf` | NMF comparison model |
+| `28-trends` | Topic shares per year, early versus late window, bootstrap, seed agreement |
+| `29-cluster-rules-classify` | Topic clustering, association rules, topic-share classification |
+| `30-rating-sheet` | Builds the blind rating sheet for the human evaluation |
+| `31-numbers` | Dataset numbers and figures for the proposal |
+| `32-figures` | Result figures and the TF-IDF classification baseline |
 
 ## How to reproduce
 
@@ -53,5 +89,4 @@ Training takes hours in total on Kaggle CPUs; each notebook states its own runni
 
 ## Acknowledgements
 
-Course instructor: Prof. Dou. Dejing
-Data: Cornell University, *arXiv Dataset*, Kaggle.
+Course instructor: Prof. Dou. Data: Cornell University, *arXiv Dataset*, Kaggle.
