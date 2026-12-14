@@ -1,0 +1,16 @@
+topic,words,chg_s42_pp,chg_s43_pp,chg_s44_pp,chg_s45_pp,seed42 95% CI (pp),all 4 seeds agree on sign,label
+9,"language, text, dataset, corpus",-0.3,-0.93,-0.3,-0.61,-0.41 to -0.20,True,Text corpora and datasets
+10,"algorithm, problem, function, optimization",-6.83,-5.01,-4.2,-4.08,-7.02 to -6.63,True,Classical optimization
+11,"attack, adversarial, robustness, security",1.46,1.14,1.29,1.35,1.42 to 1.49,True,Adversarial robustness and security
+15,"policy, learning, reward, reinforcement_learning",0.91,1.0,0.96,1.06,0.84 to 0.97,True,Reinforcement learning
+16,"robot, control, robotic, human",0.55,0.58,0.79,0.75,0.49 to 0.63,True,Robotics and control
+23,"research, ai, application, challenge",1.2,0.33,1.18,0.83,1.09 to 1.30,True,General AI discourse (generic)
+24,"llm, language, evaluation, reasoning",7.14,6.54,5.03,7.25,7.10 to 7.19,True,Large language models
+25,"medical, image, disease, diagnosis",0.54,0.78,1.07,1.08,0.50 to 0.58,True,Medical imaging
+26,"scene, depth, view, object",1.05,0.76,1.0,0.71,1.00 to 1.10,True,3D scene understanding
+29,"user, recommendation, item, preference",-0.51,-0.15,-0.16,-0.08,-0.58 to -0.42,True,Recommender systems
+33,"graph, domain, node, target",0.48,-0.25,0.15,0.56,0.42 to 0.53,False,Graphs and domain adaptation
+34,"matrix, gradient, algorithm, convergence",-3.49,-5.14,-2.05,-2.91,-3.66 to -3.35,True,"Gradient methods, convergence"
+41,"network, layer, neural_network, architecture",-0.35,-1.1,-0.64,-0.97,-0.44 to -0.27,True,Neural network architecture
+45,"training, learning, label, dataset",1.68,1.05,0.73,-0.17,1.58 to 1.77,False,Generic training and labels
+47,"training, accuracy, inference, cost",1.88,1.05,0.92,1.09,1.79 to 1.95,True,Efficient training and inference
