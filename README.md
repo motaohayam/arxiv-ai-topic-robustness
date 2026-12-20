@@ -1,6 +1,6 @@
 # How robust are LDA topic models? AI research trends on arXiv
 
-Data Mining course project (Fudan University, 2026). Author: Hayam (莫桃).
+Data Mining course project (Fudan University, 2026). Author: Me (Hayam Moutaoukil 莫桃).
 
 This project mines the titles and abstracts of **695,063 AI-related arXiv papers** (about 21% of the 3,252,452 records in the public arXiv metadata snapshot, accessed November 2026) to find research topics, follow how they rise and fall over time, and, above all, to test **how much of this can be trusted**. Topic models are random and sensitive to their settings, so a topic or a trend is reported as a finding only if it survives changes of random seed, training sample, vocabulary and model family.
 
