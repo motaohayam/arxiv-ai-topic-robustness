@@ -371,6 +371,6 @@ The project code is released under the MIT License. See [LICENSE](LICENSE).
 
 This project was completed as part of the Data Mining course at **Fudan University**.
 
-Special thanks to **Professor Dou** for the course guidance.
+Special thanks to **Professor Dou Dejing** for the course guidance.
 
 Dataset source: Cornell University, arXiv Dataset, available through Kaggle.
