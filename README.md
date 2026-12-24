@@ -1,17 +1,135 @@
 
-# How Robust Are LDA Topic Models?
+<!--                    PROJECT COVER                       -->
+
+<div align="center">
+
+<br>
+
+<img src="https://img.shields.io/badge/FUDAN_UNIVERSITY-2026-6675D9?style=for-the-badge&labelColor=17213B" />
+<img src="https://img.shields.io/badge/DATA_MINING-RESEARCH-9B8AE8?style=for-the-badge&labelColor=17213B" />
+<img src="https://img.shields.io/badge/METHOD-LDA-6B9DD6?style=for-the-badge&labelColor=17213B" />
+
+<br><br>
+
+# How Robust Are<br> LDA Topic Models?
 
 ### AI Research Trends on arXiv
 
-<p align="center">
-  <strong>A Data Mining Course Project · Fudan University · 2026</strong>
-  <br>
-  <sub>Hayam Moutaoukil (莫桃)</sub>
-</p>
+<br>
+
+*Investigating topic stability, reproducibility, and the evolution of artificial intelligence research.*
+
+<br>
+
+**Hayam Moutaoukil (莫桃)**
+
+Fudan University · Data Mining Course Project · 2026
+
+<br>
+
+</div>
 
 ---
 
-## Overview
+<!--                    RESEARCH SNAPSHOT                   -->
+
+<div align="center">
+
+## THE PROJECT AT A GLANCE
+
+</div>
+
+<table>
+<tr>
+<td align="center" width="33%">
+
+### 695,063
+
+**AI-related papers**
+
+</td>
+<td align="center" width="33%">
+
+### 50
+
+**LDA topics**
+
+</td>
+<td align="center" width="33%">
+
+### 16
+
+**LDA models**
+
+</td>
+</tr>
+<tr>
+<td align="center" width="33%">
+
+### 4
+
+**Random seeds**
+
+</td>
+<td align="center" width="33%">
+
+### 4
+
+**Training designs**
+
+</td>
+<td align="center" width="33%">
+
+### 1
+
+**NMF comparison method**
+
+</td>
+</tr>
+</table>
+
+<br>
+
+| Research specification | Details |
+|:---|:---|
+| Dataset | 695,063 AI-related arXiv papers |
+| Source | arXiv metadata snapshot, November 2026 |
+| Method | Latent Dirichlet Allocation (LDA) |
+| Number of topics | 50 |
+| Random seeds | 42, 43, 44, 45 |
+| Comparison model | Non-negative Matrix Factorization (NMF) |
+| Institution | Fudan University |
+| Course | Data Mining |
+
+The dataset represents approximately **21%** of the 3,252,452 records in the metadata snapshot used for this project.
+
+---
+
+<!--                      CONTENTS                          -->
+
+## Navigation
+
+| | Section | Description |
+|:---:|:---|:---|
+| 01 | [Overview](#01--overview) | Research motivation and objectives |
+| 02 | [Research Questions](#02--research-questions) | Six questions investigated |
+| 03 | [Methodology](#03--methodology) | Data preparation, training, and evaluation |
+| 04 | [Key Findings](#04--key-findings) | Experimental results and visualizations |
+| 05 | [Dataset Overview](#05--dataset-overview) | Dataset distributions |
+| 06 | [Repository Structure](#06--repository-structure) | Project organization |
+| 07 | [Notebooks](#07--notebooks) | Experimental workflow |
+| 08 | [Reproducibility](#08--reproducibility) | Dataset, environment, and execution |
+| 09 | [Limitations](#09--limitations) | Experimental limitations |
+| 10 | [Data and License](#10--data-and-license) | Data and licensing information |
+| 11 | [Acknowledgements](#11--acknowledgements) | Academic acknowledgements |
+
+---
+
+<!--                       OVERVIEW                         -->
+
+# 01 · Overview
+
+### Why study topic-model robustness?
 
 Topic models are widely used to discover themes in large collections of scientific publications. However, the topics they produce can depend on random initialization, training data, vocabulary selection, and model choice.
 
@@ -19,105 +137,222 @@ This project investigates the robustness of **Latent Dirichlet Allocation (LDA)*
 
 Using paper titles and abstracts, we explore research topics, examine how they change over time, and evaluate whether the discovered topics remain consistent under different experimental conditions.
 
-### Project at a glance
+The project brings together several complementary analyses:
 
-| | |
-|:---|:---|
-| **Dataset** | 695,063 AI-related arXiv papers |
-| **Source** | arXiv metadata snapshot, November 2026 |
-| **Method** | Latent Dirichlet Allocation (LDA) |
-| **Topics** | 50 |
-| **Random seeds** | 42, 43, 44, 45 |
-| **Comparison model** | Non-negative Matrix Factorization (NMF) |
-| **Institution** | Fudan University |
-| **Course** | Data Mining |
-
-The dataset represents approximately **21%** of the 3,252,452 records in the metadata snapshot used for this project.
+- Topic stability across random seeds.
+- Sensitivity to training data and vocabulary.
+- Comparison between LDA and NMF.
+- Temporal analysis of AI research trends.
+- Prediction of arXiv research categories.
+- Human evaluation of topic interpretability.
 
 ---
 
-## Research Questions
+<!-- ====================================================== -->
+<!--                   RESEARCH QUESTIONS                  -->
+<!-- ====================================================== -->
 
-This project investigates six questions:
+# 02 · Research Questions
 
-1. How consistent are LDA topics across different random seeds?
-2. How much do topics change when the training data or vocabulary changes?
-3. How does NMF compare with LDA in terms of topic stability?
-4. Can topic models reveal meaningful changes in AI research trends over time?
-5. How well do topic distributions represent arXiv research categories?
-6. Are more stable topics easier for humans to interpret?
+The investigation is organized around six research questions.
+
+<table>
+<tr>
+<td width="65">
+
+**RQ 01**
+
+</td>
+<td>
+
+How consistent are LDA topics across different random seeds?
+
+</td>
+</tr>
+<tr>
+<td>
+
+**RQ 02**
+
+</td>
+<td>
+
+How much do topics change when the training data or vocabulary changes?
+
+</td>
+</tr>
+<tr>
+<td>
+
+**RQ 03**
+
+</td>
+<td>
+
+How does NMF compare with LDA in terms of topic stability?
+
+</td>
+</tr>
+<tr>
+<td>
+
+**RQ 04**
+
+</td>
+<td>
+
+Can topic models reveal meaningful changes in AI research trends over time?
+
+</td>
+</tr>
+<tr>
+<td>
+
+**RQ 05**
+
+</td>
+<td>
+
+How well do topic distributions represent arXiv research categories?
+
+</td>
+</tr>
+<tr>
+<td>
+
+**RQ 06**
+
+</td>
+<td>
+
+Are more stable topics easier for humans to interpret?
+
+</td>
+</tr>
+</table>
 
 ---
 
-## Methodology
+<!--                      METHODOLOGY                       -->
+
+# 03 · Methodology
 
 The project follows a sequence of data preparation, model training, and evaluation experiments.
 
+### Research workflow
+
 ```mermaid
 flowchart TD
-    A[arXiv Metadata Snapshot] --> B[AI Paper Selection]
-    B --> C[Sampling and Bias Checks]
-    C --> D[Text Preprocessing]
-    D --> E[Dictionary and Corpus Construction]
-    E --> F[LDA Training]
-    F --> G[Topic Stability Analysis]
-    F --> H[Temporal Trend Analysis]
-    F --> I[Category Classification]
-    F --> J[Human Evaluation]
-    E --> K[NMF Comparison]
+    A["arXiv Metadata Snapshot"] --> B["AI Paper Selection"]
+    B --> C["Sampling and Bias Checks"]
+    C --> D["Text Preprocessing"]
+    D --> E["Dictionary and Corpus Construction"]
+    E --> F["LDA Training"]
+    F --> G["Topic Stability Analysis"]
+    F --> H["Temporal Trend Analysis"]
+    F --> I["Category Classification"]
+    F --> J["Human Evaluation"]
+    E --> K["NMF Comparison"]
     K --> G
+
+    classDef source fill:#E9EDFF,stroke:#6675D9,color:#17213B
+    classDef process fill:#F0EDFF,stroke:#927EE0,color:#30265C
+    classDef result fill:#E6F4F1,stroke:#559C8D,color:#194A42
+
+    class A,B source
+    class C,D,E,F,K process
+    class G,H,I,J result
 ```
 
-### 1. Dataset preparation
+### 01 — Dataset preparation
 
 The project uses the public arXiv metadata snapshot and selects AI-related papers from nine categories.
 
 The dataset is examined for sampling bias, and multiple sampling designs are defined for the experiments.
 
-### 2. Text preprocessing
+### 02 — Text preprocessing
 
-Paper titles and abstracts are prepared for topic modeling. The preprocessing pipeline is implemented in `src/arxiv_preprocess.py`.
+Paper titles and abstracts are prepared for topic modeling.
 
-### 3. LDA training
+The preprocessing pipeline is implemented in:
+
+`src/arxiv_preprocess.py`
+
+### 03 — LDA training
 
 LDA models are trained using different experimental designs, vocabulary configurations, and random seeds.
 
 The final model configuration uses:
 
-- **50 topics**
-- **10 passes**
-- **50 iterations**
-- **Four random seeds:** 42–45
-- Single-process training
-- Shuffled document order
+| Parameter | Configuration |
+|:---|:---|
+| Number of topics | **50** |
+| Passes | 10 |
+| Iterations | 50 |
+| Random seeds | 42, 43, 44, 45 |
+| Training process | Single process |
+| Document order | Shuffled |
 
-### 4. Evaluation
+### 04 — Evaluation
 
-The experiments examine topic similarity, coherence, stability across training conditions, temporal trends, classification performance, and human interpretability.
+The experiments examine:
+
+- Topic similarity.
+- Topic coherence.
+- Stability across training conditions.
+- Temporal trends.
+- Classification performance.
+- Human interpretability.
 
 ---
 
-## Key Findings
+<!--                      KEY FINDINGS                      -->
 
-### 1. LDA stability across random seeds
+# 04 · Key Findings
+
+The following results summarize the main experimental observations.
+
+## 01 — LDA stability across random seeds
+
+<div align="center">
 
 ![LDA topic stability across experimental designs](figures/fig3_stability_designs.png)
+
+<sub><strong>Figure 1.</strong> LDA topic stability across experimental designs.</sub>
+
+</div>
 
 Across random seeds within the same training design, the average top-20 word overlap is approximately **0.30**, compared with a chance-level overlap of approximately **0.05**.
 
 Depending on the training design, 10–18 of the 50 topics are consistently identified across all four seeds at an overlap threshold of 0.3.
 
-### 2. Stability across training designs and vocabularies
+---
+
+## 02 — Stability across training designs and vocabularies
+
+<div align="center">
 
 ![Topic coherence and stability across different topic counts](figures/fig2_k_sweep.png)
+
+<sub><strong>Figure 2.</strong> Topic coherence and stability across different topic counts.</sub>
+
+</div>
 
 When comparing all 16 models (four training designs and four seeds), approximately 3.5 of the 50 topics are found consistently across every model, with a range of 2–6 topics.
 
 No topic achieves an overlap threshold of 0.5 across all 16 models.
 
-### 3. LDA versus NMF
+---
+
+## 03 — LDA versus NMF
+
+<div align="center">
 
 ![Comparison of NMF and LDA topic stability](figures/fig4_nmf_vs_lda.png)
+
+<sub><strong>Figure 3.</strong> Comparison of NMF and LDA topic stability.</sub>
+
+</div>
 
 NMF demonstrates higher stability across random seeds, with an average similarity of approximately **0.63**.
 
@@ -125,28 +360,66 @@ However, its agreement with LDA is only approximately **0.27**, similar to the a
 
 This suggests that different topic-modeling methods can produce internally stable but substantially different topic representations.
 
-### 4. Changes in AI research trends
+---
+
+## 04 — Changes in AI research trends
+
+<div align="center">
 
 ![Changes in AI research topic shares over time](figures/fig5_trend_changes.png)
+
+<sub><strong>Figure 4.</strong> Changes in AI research topic shares over time.</sub>
+
+</div>
 
 The temporal analysis compares topic shares between 2012–2016 and 2021–2025.
 
 The strongest observed changes include:
 
-- **Large Language Models (LLMs):** approximately +7 percentage points.
-- **Classical optimization:** approximately −7 percentage points.
+<table>
+<tr>
+<td width="50%">
+
+**Large Language Models**
+
+# +7 pp
+
+</td>
+<td width="50%">
+
+**Classical optimization**
+
+# −7 pp
+
+</td>
+</tr>
+</table>
 
 The direction of change agrees across four random seeds for 13 of the 15 robust topics, although the magnitude varies.
 
+<div align="center">
+
 ![Yearly topic shares in AI research](figures/fig6_yearly_shares.png)
 
-### 5. Predicting arXiv categories
+<sub><strong>Figure 5.</strong> Yearly topic shares in AI research.</sub>
+
+</div>
+
+---
+
+## 05 — Predicting arXiv categories
+
+<div align="center">
 
 ![Classification performance using topic distributions and TF-IDF](figures/fig9_classification.png)
 
+<sub><strong>Figure 6.</strong> Classification performance using topic distributions and TF-IDF.</sub>
+
+</div>
+
 Topic distributions contain useful information about the primary arXiv category of a paper.
 
-The classification results are:
+### Classification results
 
 | Features | Macro-F1 |
 |:---|---:|
@@ -156,11 +429,21 @@ The classification results are:
 
 The results suggest that topic distributions capture meaningful category information, although they are less predictive than the full TF-IDF representation.
 
-### 6. Human evaluation
+---
+
+## 06 — Human evaluation
+
+<div align="center">
 
 ![Human evaluation of topic interpretability](figures/fig10_human_rating.png)
 
+<sub><strong>Figure 7.</strong> Human evaluation of topic interpretability.</sub>
+
+</div>
+
 Two blind raters evaluated 30 topics using a three-point scale.
+
+### Mean coherence ratings
 
 | Topic group | Mean coherence rating |
 |:---|---:|
@@ -171,18 +454,31 @@ The difference has a p-value of **0.067**, which does not reach the conventional
 
 ---
 
-## Dataset Overview
+<!--                    DATASET OVERVIEW                    -->
+
+# 05 · Dataset Overview
 
 The project examines the distribution of papers across categories and years.
 
+<div align="center">
+
 | Dataset visualization | Resource |
 |:---|:---|
-| **Papers per year** | [View PDF](figures/papers_per_year.pdf) |
-| **Papers per category** | [View PDF](figures/papers_per_category.pdf) |
+| Papers per year | [View PDF ↗](figures/papers_per_year.pdf) |
+| Papers per category | [View PDF ↗](figures/papers_per_category.pdf) |
+
+</div>
 
 ---
 
-## Repository Structure
+<!--                  REPOSITORY STRUCTURE                  -->
+
+# 06 · Repository Structure
+
+The repository is organized around the experimental workflow, preprocessing utilities, visualizations, and supporting data.
+
+<details>
+<summary><strong>View complete repository structure</strong></summary>
 
 ```text
 .
@@ -251,13 +547,16 @@ The project examines the distribution of papers across categories and years.
 └── README.md
 ```
 
----
+</details>
 
-## Notebooks
+---
+<!--                       NOTEBOOKS                        -->
+
+# 07 · Notebooks
 
 The notebooks are numbered in the order of the project workflow.
 
-| Notebooks | Description |
+| Notebooks | Experimental stage |
 |:---|:---|
 | **01–03** | Dataset loading, bias checks, and sampling designs |
 | **04–06** | Preprocessing, dictionary construction, and LDA timing |
@@ -273,13 +572,17 @@ The notebooks are numbered in the order of the project workflow.
 
 ---
 
-## Reproducibility
+<!-- ====================================================== -->
+<!--                    REPRODUCIBILITY                     -->
+<!-- ====================================================== -->
+
+# 08 · Reproducibility
 
 ### Dataset
 
 The project uses the public arXiv metadata dataset available through Kaggle.
 
-The dataset file is:
+**Dataset file:**
 
 `arxiv-metadata-oai-snapshot.json`
 
@@ -287,7 +590,7 @@ See [DATA.md](DATA.md) for dataset information and access details.
 
 Because the public snapshot is regularly updated, the number of available records may differ when reproducing the project.
 
-### Environment
+### Environment setup
 
 Install the project dependencies:
 
@@ -324,39 +627,76 @@ The general workflow is:
 | Document order | Shuffled |
 | Mini-batch size | ceil(N/3) |
 
-Training can take several hours on Kaggle CPUs. Individual notebooks provide runtime information.
+> **Computational note:** Training can take several hours on Kaggle CPUs. Individual notebooks provide runtime information.
 
 ---
 
-## Limitations
+<!--                       LIMITATIONS                      -->
 
-Several limitations should be considered when interpreting the results:
+# 09 · Limitations
 
-- The temporal trend analysis uses LDA and is anchored on one seed (42). Trend directions are checked across four seeds, but not across all training designs.
-- K=50 was selected through a sweep on a 60,000-paper subsample. K=35 and K=75 were not rerun under the final training protocol.
-- The topic classifier uses 15 robust topics. The TF-IDF classifier reached its 200-iteration limit, so its reported score may be slightly higher if training is continued. Neither classifier was tuned.
-- NMF did not fully converge for two of the four seeds because of the 300-iteration limit.
-- Clustering and association-rule experiments are exploratory. Only two association rules passed the selected thresholds.
-- Human evaluation is limited to 30 topics and two raters.
-- Topic shares represent proportions of papers rather than raw paper counts.
-- The partial year 2026 is excluded from the temporal comparison windows.
+Several limitations should be considered when interpreting the results.
+
+1. **Temporal analysis:** The temporal trend analysis uses LDA and is anchored on one seed (42). Trend directions are checked across four seeds, but not across all training designs.
+
+2. **Topic-count selection:** K=50 was selected through a sweep on a 60,000-paper subsample. K=35 and K=75 were not rerun under the final training protocol.
+
+3. **Classification:** The topic classifier uses 15 robust topics. The TF-IDF classifier reached its 200-iteration limit, so its reported score may be slightly higher if training is continued. Neither classifier was tuned.
+
+4. **NMF convergence:** NMF did not fully converge for two of the four seeds because of the 300-iteration limit.
+
+5. **Exploratory experiments:** Clustering and association-rule experiments are exploratory. Only two association rules passed the selected thresholds.
+
+6. **Human evaluation:** Human evaluation is limited to 30 topics and two raters.
+
+7. **Topic proportions:** Topic shares represent proportions of papers rather than raw paper counts.
+
+8. **Temporal coverage:** The partial year 2026 is excluded from the temporal comparison windows.
 
 ---
 
-## Data and License
+<!--                     DATA AND LICENSE                   -->
+
+# 10 · Data and License
+
+### Dataset
 
 The arXiv metadata dataset is distributed under CC0 according to its Kaggle dataset information. Individual arXiv papers retain their own licenses.
 
 This repository does not include the full raw metadata dataset or paper abstracts.
 
-The project code is released under the MIT License. See [LICENSE](LICENSE).
+### Project license
+
+The project code is released under the MIT License.
+
+See [LICENSE](LICENSE).
 
 ---
 
-## Acknowledgements
+<!--                    ACKNOWLEDGEMENTS                    -->
 
-This project was completed as part of the Data Mining course at **Fudan University**.
+# 11 · Acknowledgements
+
+This project was completed as part of the **Data Mining course at Fudan University**.
 
 Special thanks to **Professor Dou Dejing** for the course guidance.
 
 Dataset source: Cornell University, arXiv Dataset, available through Kaggle.
+
+---
+
+<div align="center">
+
+<br>
+
+**HAYAM MOUTAOUKIL · 莫桃**
+
+*Fudan University · 2026*
+
+<br>
+
+<sub>Researching, experimenting, and learning through data.</sub>
+
+<br>
+
+</div>
