@@ -1,10 +1,13 @@
 
 # How Robust Are LDA Topic Models?
+
 ### AI Research Trends on arXiv
 
-A Data Mining Course Project at **Fudan University · 2026**
-
-**Hayam Moutaoukil (莫桃)**
+<p align="center">
+  <strong>A Data Mining Course Project · Fudan University · 2026</strong>
+  <br>
+  <sub>Hayam Moutaoukil (莫桃)</sub>
+</p>
 
 ---
 
@@ -12,14 +15,14 @@ A Data Mining Course Project at **Fudan University · 2026**
 
 Topic models are widely used to discover themes in large collections of scientific publications. However, the topics they produce can depend on random initialization, training data, vocabulary selection, and model choice.
 
-This project investigates the robustness of Latent Dirichlet Allocation (LDA) topic models using a large collection of AI-related arXiv papers.
+This project investigates the robustness of **Latent Dirichlet Allocation (LDA)** topic models using a large collection of AI-related arXiv papers.
 
 Using paper titles and abstracts, we explore research topics, examine how they change over time, and evaluate whether the discovered topics remain consistent under different experimental conditions.
 
 ### Project at a glance
 
 | | |
-|---|---|
+|:---|:---|
 | **Dataset** | 695,063 AI-related arXiv papers |
 | **Source** | arXiv metadata snapshot, November 2026 |
 | **Method** | Latent Dirichlet Allocation (LDA) |
@@ -29,13 +32,13 @@ Using paper titles and abstracts, we explore research topics, examine how they c
 | **Institution** | Fudan University |
 | **Course** | Data Mining |
 
-The dataset represents approximately 21% of the 3,252,452 records in the metadata snapshot used for this project.
+The dataset represents approximately **21%** of the 3,252,452 records in the metadata snapshot used for this project.
 
 ---
 
 ## Research Questions
 
-This project investigates the following questions:
+This project investigates six questions:
 
 1. How consistent are LDA topics across different random seeds?
 2. How much do topics change when the training data or vocabulary changes?
@@ -81,10 +84,10 @@ LDA models are trained using different experimental designs, vocabulary configur
 
 The final model configuration uses:
 
-- 50 topics
-- 10 passes
-- 50 iterations
-- Four random seeds: 42–45
+- **50 topics**
+- **10 passes**
+- **50 iterations**
+- **Four random seeds:** 42–45
 - Single-process training
 - Shuffled document order
 
@@ -98,9 +101,7 @@ The experiments examine topic similarity, coherence, stability across training c
 
 ### 1. LDA stability across random seeds
 
-<figure>
-  <img src="figures/fig3_stability_designs.png" alt="LDA topic stability across experimental designs">
-</figure>
+![LDA topic stability across experimental designs](figures/fig3_stability_designs.png)
 
 Across random seeds within the same training design, the average top-20 word overlap is approximately **0.30**, compared with a chance-level overlap of approximately **0.05**.
 
@@ -108,9 +109,7 @@ Depending on the training design, 10–18 of the 50 topics are consistently iden
 
 ### 2. Stability across training designs and vocabularies
 
-<figure>
-  <img src="figures/fig2_k_sweep.png" alt="Topic coherence and stability across different topic counts">
-</figure>
+![Topic coherence and stability across different topic counts](figures/fig2_k_sweep.png)
 
 When comparing all 16 models (four training designs and four seeds), approximately 3.5 of the 50 topics are found consistently across every model, with a range of 2–6 topics.
 
@@ -118,9 +117,7 @@ No topic achieves an overlap threshold of 0.5 across all 16 models.
 
 ### 3. LDA versus NMF
 
-<figure>
-  <img src="figures/fig4_nmf_vs_lda.png" alt="Comparison of NMF and LDA topic stability">
-</figure>
+![Comparison of NMF and LDA topic stability](figures/fig4_nmf_vs_lda.png)
 
 NMF demonstrates higher stability across random seeds, with an average similarity of approximately **0.63**.
 
@@ -130,9 +127,7 @@ This suggests that different topic-modeling methods can produce internally stabl
 
 ### 4. Changes in AI research trends
 
-<figure>
-  <img src="figures/fig5_trend_changes.png" alt="Changes in AI research topic shares over time">
-</figure>
+![Changes in AI research topic shares over time](figures/fig5_trend_changes.png)
 
 The temporal analysis compares topic shares between 2012–2016 and 2021–2025.
 
@@ -143,40 +138,34 @@ The strongest observed changes include:
 
 The direction of change agrees across four random seeds for 13 of the 15 robust topics, although the magnitude varies.
 
-<figure>
-  <img src="figures/fig6_yearly_shares.png" alt="Yearly topic shares in AI research">
-</figure>
+![Yearly topic shares in AI research](figures/fig6_yearly_shares.png)
 
 ### 5. Predicting arXiv categories
 
-<figure>
-  <img src="figures/fig9_classification.png" alt="Classification performance using topic distributions and TF-IDF">
-</figure>
+![Classification performance using topic distributions and TF-IDF](figures/fig9_classification.png)
 
 Topic distributions contain useful information about the primary arXiv category of a paper.
 
 The classification results are:
 
 | Features | Macro-F1 |
-|---|---:|
-| 15 robust topic shares | 0.341 |
-| Full TF-IDF | 0.616 |
-| Majority-class baseline | 0.044 |
+|:---|---:|
+| 15 robust topic shares | **0.341** |
+| Full TF-IDF | **0.616** |
+| Majority-class baseline | **0.044** |
 
 The results suggest that topic distributions capture meaningful category information, although they are less predictive than the full TF-IDF representation.
 
 ### 6. Human evaluation
 
-<figure>
-  <img src="figures/fig10_human_rating.png" alt="Human evaluation of topic interpretability">
-</figure>
+![Human evaluation of topic interpretability](figures/fig10_human_rating.png)
 
 Two blind raters evaluated 30 topics using a three-point scale.
 
 | Topic group | Mean coherence rating |
-|---|---:|
-| Robust topics | 2.70 |
-| Non-robust topics | 2.33 |
+|:---|---:|
+| Robust topics | **2.70** |
+| Non-robust topics | **2.33** |
 
 The difference has a p-value of **0.067**, which does not reach the conventional 0.05 significance threshold.
 
@@ -186,13 +175,10 @@ The difference has a p-value of **0.067**, which does not reach the conventional
 
 The project examines the distribution of papers across categories and years.
 
-**Papers per year**
-
-[View the papers-per-year figure (PDF)](figures/papers_per_year.pdf)
-
-**Papers per category**
-
-[View the papers-per-category figure (PDF)](figures/papers_per_category.pdf)
+| Dataset visualization | Resource |
+|:---|:---|
+| **Papers per year** | [View PDF](figures/papers_per_year.pdf) |
+| **Papers per category** | [View PDF](figures/papers_per_category.pdf) |
 
 ---
 
@@ -272,18 +258,18 @@ The project examines the distribution of papers across categories and years.
 The notebooks are numbered in the order of the project workflow.
 
 | Notebooks | Description |
-|---|---|
-| 01–03 | Dataset loading, bias checks, and sampling designs |
-| 04–06 | Preprocessing, dictionary construction, and LDA timing |
-| 07–13 | Initial LDA experiments, convergence, reproducibility, and training settings |
-| 14–18 | Topic-count sweep and full-data training experiments |
-| 19–21 | Final preprocessing, corpus construction, and document-order experiment |
-| 22–26 | Final LDA training grid and stability analysis |
-| 27 | NMF comparison |
-| 28 | Temporal trend analysis |
-| 29 | Clustering, association rules, and classification |
-| 30 | Human evaluation rating sheet |
-| 31–32 | Dataset statistics, final numbers, and figures |
+|:---|:---|
+| **01–03** | Dataset loading, bias checks, and sampling designs |
+| **04–06** | Preprocessing, dictionary construction, and LDA timing |
+| **07–13** | Initial LDA experiments, convergence, reproducibility, and training settings |
+| **14–18** | Topic-count sweep and full-data training experiments |
+| **19–21** | Final preprocessing, corpus construction, and document-order experiment |
+| **22–26** | Final LDA training grid and stability analysis |
+| **27** | NMF comparison |
+| **28** | Temporal trend analysis |
+| **29** | Clustering, association rules, and classification |
+| **30** | Human evaluation rating sheet |
+| **31–32** | Dataset statistics, final numbers, and figures |
 
 ---
 
@@ -329,7 +315,7 @@ The general workflow is:
 ### Final LDA configuration
 
 | Parameter | Value |
-|---|---|
+|:---|:---|
 | Number of topics (K) | 50 |
 | Passes | 10 |
 | Iterations | 50 |
