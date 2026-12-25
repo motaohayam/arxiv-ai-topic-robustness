@@ -33,7 +33,7 @@ Fudan University · Data Mining Course Project · 2026
 
 <!--                    RESEARCH SNAPSHOT                   -->
 
-<div align="center">
+
 
 ## THE PROJECT AT A GLANCE
 
