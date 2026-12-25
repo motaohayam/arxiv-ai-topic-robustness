@@ -89,7 +89,7 @@ Fudan University · Data Mining Course Project · 2026
 </table>
 
 <br>
-</div>
+
 | Research specification | Details |
 |:---|:---|
 | Dataset | 695,063 AI-related arXiv papers |
@@ -102,13 +102,13 @@ Fudan University · Data Mining Course Project · 2026
 | Course | Data Mining |
 
 The dataset represents approximately **21%** of the 3,252,452 records in the metadata snapshot used for this project.
-<div align="center">
+
 ---
 
 <!--                      CONTENTS                          -->
 
 ## Navigation
-</div>
+
 | | Section | Description |
 |:---:|:---|:---|
 | 01 | [Overview](#01--overview) | Research motivation and objectives |
@@ -122,7 +122,7 @@ The dataset represents approximately **21%** of the 3,252,452 records in the met
 | 09 | [Limitations](#09--limitations) | Experimental limitations |
 | 10 | [Data and License](#10--data-and-license) | Data and licensing information |
 | 11 | [Acknowledgements](#11--acknowledgements) | Academic acknowledgements |
-<div align="center">
+
 ---
 
 <!--                       OVERVIEW                         -->
